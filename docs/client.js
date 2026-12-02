@@ -134,7 +134,7 @@
           var fixed = stats.inProgressMs - (Date.now() - stats.runningSince);
           out.push({
             dynamic: function () {
-              var live = { text: CardTiming.formatDuration(fixed + Date.now() - stats.runningSince), color: 'blue', refresh: 60 };
+              var live = { text: CardTiming.formatDuration(fixed + Date.now() - stats.runningSince), refresh: 60 };
               if (detail) live.title = 'In Progress';
               return live;
             }
