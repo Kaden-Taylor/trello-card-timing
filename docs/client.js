@@ -124,7 +124,7 @@
       if (!stats) return [];
       var out = [];
       if (stats.completedAt !== null) {
-        var done = { text: CardTiming.formatCompleted(stats.completedAt), color: 'green' };
+        var done = { text: CardTiming.formatCompleted(stats.completedAt) };
         if (detail) done.title = 'Completed';
         out.push(done);
       }
