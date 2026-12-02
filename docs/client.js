@@ -13,7 +13,7 @@
 
   var ACTION_TYPES = [
     'createCard', 'copyCard', 'emailCard', 'convertToCardFromCheckItem',
-    'moveCardToBoard', 'moveCardFromBoard'
+    'moveCardToBoard', 'moveCardFromBoard', 'moveInboxCardToBoard'
   ];
   var FILTER_NARROW = ACTION_TYPES.concat(['updateCard:idList', 'updateCard:dueComplete']).join(',');
   var FILTER_WIDE = ACTION_TYPES.concat(['updateCard']).join(',');

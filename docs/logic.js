@@ -11,7 +11,8 @@
     copyCard: true,
     emailCard: true,
     convertToCardFromCheckItem: true,
-    moveCardToBoard: true
+    moveCardToBoard: true,
+    moveInboxCardToBoard: true
   };
 
   function isTracked(list, trackedIds, trackedNames) {

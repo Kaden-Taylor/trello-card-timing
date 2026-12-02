@@ -67,3 +67,9 @@ assert.strictEqual(formatDuration(3 * H + 20 * 60000), '3h 20m');
 assert.strictEqual(formatDuration(52 * H), '2d 4h');
 
 console.log('all tests passed');
+
+// Card moved in from the Trello Inbox straight into In Progress.
+s = computeStats([{ type: 'moveInboxCardToBoard', date: at(0), data: { list: IP } }, move(6, IP, DONE)],
+  { ...base, currentListId: 'done', dueComplete: false, now: t0 + 9 * H });
+assert.strictEqual(s.inProgressMs, 6 * H);
+console.log('inbox test passed');
