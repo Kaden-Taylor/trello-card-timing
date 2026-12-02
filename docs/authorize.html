@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Authorize Card Timing</title>
+  <link rel="stylesheet" href="https://p.trellocdn.com/power-up.min.css">
+  <style>
+    body { padding: 4px 0; }
+    p { margin: 0 0 12px; }
+  </style>
+</head>
+<body>
+  <p>Card Timing reads each card's activity history to work out when it was completed and how long it spent in progress. It asks for read-only access.</p>
+  <button id="go" class="mod-primary">Authorize</button>
+
+  <script src="https://p.trellocdn.com/power-up.min.js"></script>
+  <script src="./config.js"></script>
+  <script>
+    var t = TrelloPowerUp.iframe({
+      appKey: window.CARD_TIMING_CONFIG.appKey,
+      appName: window.CARD_TIMING_CONFIG.appName
+    });
+    document.getElementById('go').addEventListener('click', function () {
+      t.getRestApi()
+        .authorize({ scope: 'read', expiration: 'never' })
+        .then(function () { return t.closePopup(); })
+        .catch(function (err) { console.warn('Card Timing authorize:', err); });
+    });
+  </script>
+</body>
+</html>
